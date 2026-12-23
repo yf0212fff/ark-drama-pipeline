@@ -1,0 +1,68 @@
+{
+  "name": "ep01",
+  "size": [1080, 1920],
+  "fps": 24,
+  "font": "Microsoft YaHei",
+  "ai_label": "本片由AI生成",
+  "models": {
+    "image": "doubao-seedream-5-0-flash-260915",
+    "video": "doubao-seedance-2-0-mini-260615"
+  },
+  "images": [
+    {
+      "id": "hero", "file": "images/hero.png", "size": "2560x1440", "face": true,
+      "prompt": "真人写实角色设定图，横构图 16:9，纯浅灰色摄影棚背景，柔和均匀的正面布光，35mm 胶片质感。同一个人物出现 3 次，从左到右等距排成一排，胸口以上半身像，大小一致，互不重叠：1 正面平静；2 正侧面，脸朝画面右边；3 正面微笑。人物：老周，五十多岁的修表匠，花白短发，圆脸，戴细框眼镜，深蓝色围裙，里面是灰色毛衣。3 个形象必须是同一个人；画面里没有任何文字、编号、水印；人物是虚构的，不像任何真实存在的人。"
+    },
+    {
+      "id": "shop", "file": "images/shop.png", "size": "1440x2560",
+      "prompt": "真人写实电影剧照，竖构图 9:16，35mm 胶片质感，自然光。一间老式修表铺，空无一人。窗户在画面左边，傍晚的金色阳光照进来；中间是一张木头工作台，台上有一盏台灯；后墙是木架子。画面里没有任何可辨认的文字。"
+    }
+  ],
+  "refs": {
+    "hero": {"file": "images/hero.png", "face": true, "desc": "老周的长相、发型和衣服（五十多岁，花白短发，细框眼镜，深蓝色围裙）"},
+    "shop": {"file": "images/shop.png", "desc": "修表铺场景（窗户在画面左边，中间是木头工作台）"}
+  },
+  "video": {
+    "resolution": "720p",
+    "ratio": "9:16",
+    "price_per_second": 0.5,
+    "style": "真人写实电影质感，35mm 胶片，低对比，自然光，暖色调。竖屏 9:16。",
+    "sound": "只有安静室内的环境底噪。人物不说话，嘴巴不做说话的动作。没有音乐。",
+    "limits": "人物长相、发型、服装全程和参考图一致，脸和身形不变；人数和道具数量不变；一镜到底，不切镜；家具和门窗固定不动；画面里没有任何文字、字幕、水印。"
+  },
+  "shots": [
+    {
+      "id": "01", "seconds": 6, "refs": ["hero", "shop"],
+      "camera": "中近景，从工作台正前方平视拍，固定机位，不推不拉不摇。",
+      "composition": "老周坐在工作台后面，在画面中间偏右；窗户在画面左边，阳光从左边照进来。画面里只有他一个人。",
+      "beats": ["0–4 秒：老周低着头，安静地看着桌上的一块旧怀表，手放在桌面上不动。", "4–6 秒：他慢慢抬起头，看向画面左边的窗外，露出一点微笑。"]
+    }
+  ],
+  "cut": [
+    {"shot": "01", "from": 0, "seconds": 6, "push": {"zoom": 1.1, "x": 0.55, "y": 0.36}, "hold": 1.5, "fade_out": {"seconds": 0.8}}
+  ],
+  "lines": [
+    {"id": "01", "voice": "旁白", "style": "narration", "start": 1.0, "end": 5.5, "text": "那块表，他修了整整三十年。", "subtitle": "那块表，\n他修了整整三十年。"}
+  ],
+  "captions": [
+    {"style": "title", "start": 0.3, "end": 3.0, "text": "修表匠 · 第一集"}
+  ],
+  "voices": {
+    "旁白": {
+      "description": "三十岁左右的中国男性，普通话标准，嗓音温和略低，语速偏慢，像在回忆往事，平静克制，不播音腔。",
+      "sample_text": "那年冬天的事，我到现在还记得。其实也没什么特别的，就是一个很安静的老人。"
+    }
+  },
+  "sfx_prompts": [
+    {"file": "room.wav", "seconds": 30, "prompt": "Quiet small watch repair shop room tone in the late afternoon, faint ticking clocks, no music, no speech"},
+    {"file": "chair.wav", "seconds": 3, "prompt": "A wooden chair creaking softly as an old man shifts his weight"}
+  ],
+  "music_prompts": [
+    {"file": "piano.wav", "seconds": 20, "bpm": 70, "key": "C Major", "prompt": "gentle nostalgic solo piano with soft warm strings, slow, intimate, cinematic, instrumental"}
+  ],
+  "audio": {
+    "music": {"file": "piano.wav", "volume": 0.4, "fade_in": 2, "fade_out": 3},
+    "ambience": [{"file": "room.wav", "gain_db": 10}],
+    "hits": [{"file": "chair.wav", "at": 4.0, "gain_db": 8}]
+  }
+}

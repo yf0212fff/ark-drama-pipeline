@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+*.jsonl
+*.mp4
+*.wav
+*.png
+*.jpg
+logs/
+output/
+videos/
+voice/
+sfx/
+music/
+images/
